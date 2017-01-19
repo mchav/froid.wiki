@@ -45,6 +45,7 @@ project.afterEvaluate {
             dir.eachFileRecurse (FileType.FILES) { file ->
                 if (file.path.endsWith(".jar")) {
                     list << file.path
+                    classpath += files(file.path)
                 }
             }
 
