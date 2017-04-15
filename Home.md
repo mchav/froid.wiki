@@ -11,7 +11,7 @@ Meant for use with Android Studio.
 Download jar from release and place in your project's `libs` folder. 
 To get Frege working on Android studio add the following code to the bottom of your `build.gradle` file:
 
-```
+```groovy
 project.afterEvaluate {
     extensions.compileFrege = {
         description = 'Compile Frege to Java'
@@ -40,9 +40,13 @@ project.afterEvaluate {
             classpath += files(androidJarPath)
             def list = [androidJarPath]
             def applicationId = (android.defaultConfig.applicationId + ".").replace('.' as char, File.separatorChar)
-            def dir = new File(rootProject.projectDir.path +
-                    "/app/build/intermediates/exploded-aar/com.android.support/".replace('/' as char, File.separatorChar))
-            dir.eachFileRecurse (FileType.FILES) { file ->
+            // build directory for android studio 2.2 and below
+            /* def build_directory = new File(rootProject.projectDir.path +
+                    "/app/build/".replace('/' as char, File.separatorChar)) */
+            // build directory for android studio 2.3+
+            def build_directory = new File(System.getProperty("user.home") +
+                    "/.android/build-cache/".replace('/' as char, File.separatorChar))
+            build_directory.eachFileRecurse (FileType.FILES) { file ->
                 if (file.path.endsWith(".jar")) {
                     list << file.path
                     classpath += files(file.path)
@@ -73,10 +77,15 @@ In general Frege on android requires a version of the Frege compiler without `ru
 
 Compiling Frege is quite involved so you'll need to increase JVM heap space. Set the heap size in the `build.gradle` file to 4g (it's actually pretty involved).
 
-```
+```groovy
 android {
     dexOptions {
         javaMaxHeapSize "4g"
+    }
+    defaultConfig {
+        ...
+        multiDexEnabled true
+        ...
     }
     ...
 }
@@ -84,7 +93,7 @@ android {
 
 and add the following to your `gradle.properties` file:
 
-```
+```groovy
 org.gradle.jvmargs=-Xmx1536m
 org.gradle.parallel=true
 ```
@@ -93,7 +102,7 @@ org.gradle.parallel=true
 
 Now we want to make Android recognise `src/main/frege` as a valid source directory. We can do this by adding telling Android, in our `build.gradle` to recognise the frege directory as containing "Java" source. Go ahead and add the following to your app's `build.gradle` file:
 
-```
+```groovy
 android {
     sourceSets {
         main {
