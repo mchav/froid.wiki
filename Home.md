@@ -119,7 +119,7 @@ For syntax highlighting download the Haskell plugin for Android studio (`File ->
 
 #### Obfuscaton and minifying
 
-To create a minified jar add the following [proguard rules](https://github.com/mchav/GeoQuiz-Frege/blob/master/app/proguard-rules.pro) to your project. In essence most of what you're doing is removing warnings for Frege code.
+To create a minified jar add the following [proguard rules](https://gist.github.com/mchav/70b6c3f90055cf13785cc6ea749f1b3e) to your project. In essence most of what you're doing is removing warnings for Frege code.
 
 #### Future build work
 
