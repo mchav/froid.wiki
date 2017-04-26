@@ -6,13 +6,13 @@ We will begin by creating and running a simple two-activity application. The app
 
 ### Setting up the application
 
-Create a new project in Android studio (I'm using Android Studio 2.3.1) by selecting File -> New -> New Project. A dialog box with 3 fields should pop up. Change the application name to `Hello Activities` and the company domain to `example.com`. You package name should automatically change to `com.example.helloactivities`.
+Create a new project in Android studio (I'm using Android Studio 2.3.1) by selecting File -> New -> New Project. A dialog box with 3 text fields should pop up. Change the application name to `Hello Activities` and the company domain to `example.com`. You package name should automatically change to `com.example.helloactivities`.
 
 Click on the next button.
 
 The next dialog asks what kinds of devices you would like your application to support. Phone and tablet are selected by default and we are content with just those devices so go ahead and click next.
 
-The next file asks what we want the application to start off with. We'll start off with a basic activity. After you've selected that, click next.
+The next dialog asks what we want the application to start off with. We'll start off with a basic activity. After you've selected that, click next.
 
 Now you are asked to type in what you basic Activity will be called. The suggested name is MainActivity and since programmers like "main" so much we'll go with that. We'll change the title though - MainActivity isn't a good name for a page title. Rename the title to "My First App". After changing the title click `Finish`. We won't worry about the "Use Fragment" checkbox for now.
 
@@ -21,14 +21,14 @@ Android Studio will build the app and then take you to the layout tool. Don't mi
 
 ## The plumbing for froid
 
-Now we want to setup froid. On the Android Studio Project sidebar, make sure you have the display set ot "Project" instead of "Android". Doing this lets you see the file structure rather than the logical structure of the application. Download the latest release from [here](https://github.com/mchav/froid/releases) and paste it into the app/libs folder. We'll also e needing quite a number of features from the Android support library so download and include [froid-support](https://github.com/mchav/froid-support/releases/tag/v0.0.1) as well.
+Now we want to setup froid. On the Android Studio Project sidebar, make sure you have the display set ot "Project" instead of "Android". Doing this lets you see the file structure rather than the logical structure of the application. Download the latest release of [froid](https://github.com/mchav/froid/releases) and paste it into the app/libs folder. We'll also need quite a number of features from the Android support library so download and include [froid-support](https://github.com/mchav/froid-support/releases/tag/v0.0.1) as well.
 
 
-You must include [this](https://github.com/mchav/GeoQuiz-Frege/blob/master/app/libs/frege-3.24.100.1-jdk7.jar?raw=true) version of the Frege compiler in your libs folder.
+Lastly, you must include [this](https://github.com/mchav/GeoQuiz-Frege/blob/master/app/libs/frege-3.24.100.1-jdk7.jar?raw=true) version of the Frege compiler in your libs folder as well.
 
 Now that we have frege and froid in the app's build libraries we need to tell Android Studio how to build Frege apps. Read the section of the [Wiki](https://github.com/mchav/froid/wiki) that talks about how to set up your gradle and proguard then come back to this page after you're done setting up.
 
-Resync your gradle and if everything is in tact then you've successfully set up froid in Android Studio.
+Resync your gradle and if everything is in tact then you've successfully set up froid in Android Studio. Since froid is setup in the gradle file, you'll need to resync gradle to compile changes in froid. Annoyingly, this recompiles the whole application. This is because we aren't producing class files so the Frege compiler will rebuild all the files and relink them.
 
 NB: there might be some smarter ways to do some of these things, indeed it might be easier to make a plugin but I have limited experience with Android Studio's plugin ecosystem. This process does look like it could be automated though.
 
@@ -68,7 +68,7 @@ At this point you have a simple application built for you that says "Hello World
 
 Now, go to `app/src/main/frege` and create a file called `MainActivity.fr`. This file will mirror the already registered MainActivity in the java source file and eventually replace it. To ensure that it replaces the current MainActivity we'll make it compile to the same package name as the current implementation.
 
-Thhe first line of your file should therefore be:
+The first line of your file should therefore be:
 
 ```haskell
 module com.example.helloactivities.MainActivity where
