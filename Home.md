@@ -53,7 +53,7 @@ project.afterEvaluate {
                 }
             }
 
-            def appPath = "src/main/frege/".replace('/' as char, File.separatorChar) + applicationId
+            def appPath = "src/main/frege/".replace('/' as char, File.separatorChar)
             def a = ['-j', '-target', '1.7', '-v', '-inline', '-O', '-d', 'src/main/java', '-make',
                      '-fp', list.join(';'),
                      '-sp', appPath, appPath ]
