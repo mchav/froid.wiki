@@ -46,7 +46,7 @@ project.afterEvaluate {
             // build directory for android studio 2.3+
             def build_directory = new File(System.getProperty("user.home") +
                     "/.android/build-cache/".replace('/' as char, File.separatorChar))
-            build_directory.eachFileRecurse (FileType.FILES) { file ->
+            build_directory.eachFileRecurse (groovy.io.FileType.FILES) { file ->
                 if (file.path.endsWith(".jar")) {
                     list << file.path
                     classpath += files(file.path)
