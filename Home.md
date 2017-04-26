@@ -65,6 +65,8 @@ project.afterEvaluate {
         compileFrege()
     } catch (Exception e) {
         // all error handling is shown on the gradle console.
+        System.err << "Frege compile failed.\n"
+        System.err << e.toString() + "\n"
     }
 }
 ```
