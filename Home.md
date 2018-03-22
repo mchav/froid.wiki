@@ -20,6 +20,33 @@ project.afterEvaluate {
                 classpath += files(it.toString())
             }
 
+            android.dexOptions.setJavaMaxHeapSize("4g")
+            android.defaultConfig.setMultiDexEnabled(true)
+            def libs = project.rootDir.path +  "/app/libs".replace('/' as char, File.separatorChar)
+
+            def froid = new File(libs + "/froid.jar")
+            def froid_support = new File(libs + "/froid-support.jar")
+            def frege = new File(libs + "/frege-3.24.100.1-jdk7.jar")
+
+            if (!frege.exists()) {
+                def proc = ("wget -O " + frege.path + " https://github.com/mchav/GeoQuiz-Frege/blob/master/app/libs/frege-3.24.100.1-jdk7.jar?raw=true").execute()
+                proc.consumeProcessOutput(System.out, System.err)
+                proc.waitFor()
+            }
+
+            if (!froid.exists()) {
+                println("Downloading froid...")
+                def proc = ("wget -O " + froid.path + " https://github.com/mchav/froid/releases/download/v0.0.2/froid_0.0.2.jar").execute()
+                proc.consumeProcessOutput(System.out, System.err)
+                proc.waitFor()
+            }
+
+            if (!froid_support.exists()) {
+                def proc = ("wget -O " + froid_support.path + " https://github.com/mchav/froid-support/releases/download/v0.0.1/froid-support_0.0.1.jar").execute()
+                proc.consumeProcessOutput(System.out, System.err)
+                proc.waitFor()
+            }
+
             main = 'frege.compiler.Main'
             // list of all aar dependencies
             def androidJarPath = android.bootClasspath[0].path
@@ -63,35 +90,6 @@ project.afterEvaluate {
         System.err << e.toString() + "\n"
     }
 }
-```
-
-The libs folder should also contain the Frege compiler - froid is compiled against version `3.24.100.1-jdk7`.
-
-In general Frege on android requires a version of the Frege compiler without `run8` so dex can parse the jar and to utilise InstantRun (which works with Java7 only for now). Just so you don't have to do it yourself I have a version of this jar [here](https://github.com/mchav/GeoQuiz-Frege/blob/master/app/libs/frege-3.24.100.1-jdk7.jar?raw=true). Place it in `libs` as well.
-
-#### Increasing heap size
-
-Compiling Frege is quite involved so you'll need to increase JVM heap space. Set the heap size in the `build.gradle` file to 4g (it's actually pretty involved).
-
-```groovy
-android {
-    dexOptions {
-        javaMaxHeapSize "4g"
-    }
-    defaultConfig {
-        ...
-        multiDexEnabled true
-        ...
-    }
-    ...
-}
-```
-
-and add the following to your `gradle.properties` file:
-
-```groovy
-org.gradle.jvmargs=-Xmx1536m
-org.gradle.parallel=true
 ```
 
 #### Syntax highlighting and more AndroidStudio-friendly use
