@@ -21,28 +21,22 @@ project.afterEvaluate {
             }
 
             main = 'frege.compiler.Main'
-             // list of all aar dependencies
-            def rootDir = project.rootDir
-            def localProperties = new File(rootDir, "local.properties")
-            def androidJarPath = ""
-            if (localProperties.exists()) {
-                Properties properties = new Properties()
-                localProperties.withInputStream { instr ->
-                    properties.load(instr)
+            // list of all aar dependencies
+            def androidJarPath = android.bootClasspath[0].path
+            def list = [androidJarPath]
+            classpath += files(androidJarPath)
+
+            // Add libs
+            def lib_directory = new File(project.rootDir.path +
+                    "/app/libs".replace('/' as char, File.separatorChar))
+
+            lib_directory.eachFileRecurse (groovy.io.FileType.FILES) { file ->
+                if (file.path.endsWith(".jar")) {
+                    list << file.path
+                    classpath += files(file.path)
                 }
-                def sdkDir = properties.getProperty('sdk.dir')
-                androidJarPath = sdkDir +
-                        String.format("/platforms/%s/android.jar",
-                                android.compileSdkVersion).replace('/' as char, File.separatorChar)
             }
 
-            // 'mockAndroidJar' for compilation
-            classpath += files(androidJarPath)
-            def list = [androidJarPath]
-            def applicationId = (android.defaultConfig.applicationId + ".").replace('.' as char, File.separatorChar)
-            // build directory for android studio 2.2 and below
-            /* def build_directory = new File(rootProject.projectDir.path +
-                    "/app/build/".replace('/' as char, File.separatorChar)) */
             // build directory for android studio 2.3+
             def build_directory = new File(System.getProperty("user.home") +
                     "/.android/build-cache/".replace('/' as char, File.separatorChar))
@@ -53,9 +47,10 @@ project.afterEvaluate {
                 }
             }
 
+            println(classpath.files)
             def appPath = "src/main/frege/".replace('/' as char, File.separatorChar)
             def a = ['-j', '-target', '1.7', '-v', '-inline', '-O', '-d', 'src/main/java', '-make',
-                     '-fp', list.join(';'),
+                     '-fp', list.join(File.pathSeparator),
                      '-sp', appPath, appPath ]
             println 'Frege compiler args: "' + a.join(' ') + '"'
             args (*a)
