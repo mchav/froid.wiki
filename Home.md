@@ -47,7 +47,6 @@ project.afterEvaluate {
                 }
             }
 
-            println(classpath.files)
             def appPath = "src/main/frege/".replace('/' as char, File.separatorChar)
             def a = ['-j', '-target', '1.7', '-v', '-inline', '-O', '-d', 'src/main/java', '-make',
                      '-fp', list.join(File.pathSeparator),
