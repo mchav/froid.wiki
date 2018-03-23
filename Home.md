@@ -22,11 +22,21 @@ project.afterEvaluate {
 
             android.dexOptions.setJavaMaxHeapSize("4g")
             android.defaultConfig.setMultiDexEnabled(true)
+
+            android.sourceSets {
+                main {
+                    java.srcDirs += 'src/main/frege/'
+                }
+            }
+
             def libs = project.rootDir.path +  "/app/libs".replace('/' as char, File.separatorChar)
 
             def froid = new File(libs + "/froid.jar")
             def froid_support = new File(libs + "/froid-support.jar")
             def frege = new File(libs + "/frege-3.24.100.1-jdk7.jar")
+
+            def frege_src = new File(project.rootDir.path +  "/app/src/main/frege")
+            frege_src.mkdirs()
 
             if (!frege.exists()) {
                 def proc = ("wget -O " + frege.path + " https://github.com/mchav/GeoQuiz-Frege/blob/master/app/libs/frege-3.24.100.1-jdk7.jar?raw=true").execute()
@@ -93,21 +103,6 @@ project.afterEvaluate {
 ```
 
 #### Syntax highlighting and more AndroidStudio-friendly use
-
-Now we want to make Android recognise `src/main/frege` as a valid source directory. We can do this by adding telling Android, in our `build.gradle` to recognise the frege directory as containing "Java" source. Go ahead and add the following to your app's `build.gradle` file:
-
-```groovy
-android {
-    sourceSets {
-        main {
-            java.srcDirs += 'src/main/frege/'
-        }
-    }
-    ...
-}
-```
-
-Create a 'frege' folder in you application's `src/main` directory and copy the diretory strucutre of the Java file (i.e it should look like `src/frege/com/example/application`) and create all your Frege files there.
 
 For syntax highlighting download the Haskell plugin for Android studio (`File -> Settings -> Plugins`). To enable Haskell syntax highlighting for Frege, got to `File -> Settings -> Editor -> FileTypes` and add the extension `*.fr` to the list of extensions for Haskell files.
 
