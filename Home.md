@@ -23,12 +23,6 @@ project.afterEvaluate {
             android.dexOptions.setJavaMaxHeapSize("4g")
             android.defaultConfig.setMultiDexEnabled(true)
 
-            android.sourceSets {
-                main {
-                    java.srcDirs += 'src/main/frege/'
-                }
-            }
-
             def libs = project.rootDir.path +  "/app/libs".replace('/' as char, File.separatorChar)
 
             def froid = new File(libs + "/froid.jar")
