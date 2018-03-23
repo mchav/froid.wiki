@@ -1,6 +1,6 @@
 # Welcome to the froid wiki!
 
-`froid` is a library for programming Android applications in the Frege programming language. The project is still nascent but usable. The plan is to have it mostly functional by May 2017 (Android is a HUGE library to define bindings to). Till then the project is under active development and contributions are welcome.
+`froid` is a library for programming Android applications in the Frege programming language. The project is still nascent but usable. The plan is to have it mostly functional by May 2019 (Android is a HUGE library to define bindings to). Till then the project is under active development and contributions are welcome.
 
 ## Building a project using froid
 
