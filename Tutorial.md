@@ -144,11 +144,11 @@ import froid.view.MenuItem
 
 native module type AppCompatActivity where {}
 
-pure native rActivityMain "com.example.helloactivities.R.layout.activity_main" :: Int
-pure native rToolbar "com.example.helloactivities.R.id.toolbar" :: Int
-pure native rFab "com.example.helloactivities.R.id.fab" :: Int
-pure native rActionSettings "com.example.helloactivities.R.id.action_settings" :: Int
-pure native rMenuMain "com.example.helloactivities.R.menu.menu_main" :: Int
+pure native rActivityMain "R.layout.activity_main" :: Int
+pure native rToolbar "R.id.toolbar" :: Int
+pure native rFab "R.id.fab" :: Int
+pure native rActionSettings "R.id.action_settings" :: Int
+pure native rMenuMain "R.menu.menu_main" :: Int
 
 onCreate :: AppCompatActivity -> Maybe Bundle -> IO ()
 onCreate this savedInstanceState = do
@@ -199,8 +199,8 @@ Now that the boilerplate is out of the way let's start writing application code.
 Let's begin by declaring resource ids for our two widgets in `content_main.xml`. As explained in the paragraph about resources they will be defined as:
 
 ```
-pure native rEditText "com.example.helloactivities.R.id.editText" :: Int
-pure native rButton "com.example.helloactivities.R.id.button" :: Int
+pure native rEditText "R.id.editText" :: Int
+pure native rButton "R.id.button" :: Int
 ```
 
 We proceed by first importing the required widgets and then extracting them in `onCreate`.
@@ -235,7 +235,7 @@ import froid.os.Bundle
 
 native module type AppCompatActivity where {}
 
-pure native rActivityDisplay "com.example.helloactivities.R.layout.activity_display" :: Int
+pure native rActivityDisplay "R.layout.activity_display" :: Int
 
 onCreate :: AppCompatActivity -> Maybe Bundle -> IO ()
 onCreate this bundle = do
@@ -306,7 +306,7 @@ import froid.widget.TextView
 
 import com.example.helloactivities.MainActivity as MainActivity()
 ...
-pure native rTextView "com.example.helloactivities.R.id.textView" :: Int
+pure native rTextView "R.id.textView" :: Int
 ...
 
 onCreate this savedInstanceState = do
@@ -339,14 +339,14 @@ import froid.widget.EditText
 
 native module type AppCompatActivity where {}
 
-pure native rActivityMain "com.example.helloactivities.R.layout.activity_main" :: Int
-pure native rToolbar "com.example.helloactivities.R.id.toolbar" :: Int
-pure native rFab "com.example.helloactivities.R.id.fab" :: Int
-pure native rActionSettings "com.example.helloactivities.R.id.action_settings" :: Int
-pure native rMenuMain "com.example.helloactivities.R.menu.menu_main" :: Int
-pure native rEditText "com.example.helloactivities.R.id.editText" :: Int
-pure native rButton "com.example.helloactivities.R.id.button" :: Int
-pure native cDisplayActivity "com.example.helloactivities.DisplayActivity.class" :: Class a
+pure native rActivityMain "R.layout.activity_main" :: Int
+pure native rToolbar "R.id.toolbar" :: Int
+pure native rFab "R.id.fab" :: Int
+pure native rActionSettings "R.id.action_settings" :: Int
+pure native rMenuMain "R.menu.menu_main" :: Int
+pure native rEditText "R.id.editText" :: Int
+pure native rButton "R.id.button" :: Int
+pure native cDisplayActivity "DisplayActivity.class" :: Class a
 
 
 onCreate :: AppCompatActivity -> Maybe Bundle -> IO ()
@@ -403,8 +403,8 @@ import com.example.helloactivities.MainActivity as MainActivity()
 
 native module type AppCompatActivity where {}
 
-pure native rTextView "com.example.helloactivities.R.id.textView" :: Int
-pure native rActivityDisplay "com.example.helloactivities.R.layout.activity_display" :: Int
+pure native rTextView "R.id.textView" :: Int
+pure native rActivityDisplay "R.layout.activity_display" :: Int
 
 onCreate :: AppCompatActivity -> Maybe Bundle -> IO ()
 onCreate this bundle = do
