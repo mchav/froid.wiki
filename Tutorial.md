@@ -6,7 +6,7 @@ We will begin by creating and running a simple two-activity application. The app
 
 ### Setting up the application
 
-Create a new project in Android studio (I'm using Android Studio 2.3.1) by selecting File -> New -> New Project. A dialog box with 3 text fields should pop up. Change the application name to `Hello Activities` and the company domain to `example.com`. You package name should automatically change to `com.example.helloactivities`.
+Create a new project in Android studio (I'm using Android Studio 3.1) by selecting File -> New -> New Project. A dialog box with 3 text fields should pop up. Change the application name to `Hello Activities` and the company domain to `example.com`. You package name should automatically change to `com.example.helloactivities`.
 
 Click on the next button.
 
@@ -21,16 +21,11 @@ Android Studio will build the app and then take you to the layout tool. Don't mi
 
 ## The plumbing for froid
 
-Now we want to setup froid. On the Android Studio Project sidebar, make sure you have the display set ot "Project" instead of "Android". Doing this lets you see the file structure rather than the logical structure of the application. Download the latest release of [froid](https://github.com/mchav/froid/releases) and paste it into the app/libs folder. We'll also need quite a number of features from the Android support library so download and include [froid-support](https://github.com/mchav/froid-support/releases/tag/v0.0.1) as well.
-
-
-Lastly, you must include [this](https://github.com/mchav/GeoQuiz-Frege/blob/master/app/libs/frege-3.24.100.1-jdk7.jar?raw=true) version of the Frege compiler in your libs folder as well.
-
-Now that we have frege and froid in the app's build libraries we need to tell Android Studio how to build Frege apps. Read the section of the [Wiki](https://github.com/mchav/froid/wiki) that talks about how to set up your gradle and proguard then come back to this page after you're done setting up.
+Add the line `apply from: 'https://raw.githubusercontent.com/mchav/froid/master/froid.gradle'` to your app's `build.gradle` file.
 
 Resync your gradle and if everything is in tact then you've successfully set up froid in Android Studio. Since froid is setup in the gradle file, you'll need to resync gradle to compile changes in froid. Annoyingly, this recompiles the whole application. This is because we aren't producing class files so the Frege compiler will rebuild all the files and relink them.
 
-NB: there might be some smarter ways to do some of these things, indeed it might be easier to make a plugin but I have limited experience with Android Studio's plugin ecosystem. This process does look like it could be automated though.
+NB: there might be some smarter ways to do some of these things, indeed it might be easier to make a plugin but I have limited experience with Android Studio's plugin ecosystem.
 
 
 ### Changing the UI
